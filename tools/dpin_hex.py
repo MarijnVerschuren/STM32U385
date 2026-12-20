@@ -16,7 +16,8 @@ clocks = {
 	"AHB2": 1,
 	"AHB3": 2,
 	"APB1": 4,
-	"APB2": 5
+	"APB2": 5,
+	"APB3": 6,
 }
 
 ports = {
@@ -26,28 +27,16 @@ ports = {
 }
 
 tims = {
-	"TIM1": ("APB2", 0),    "TIM8": ("APB2", 1),
-	"TIM9": ("APB2", 16),	"TIM10": ("APB2", 17),
-	"TIM11": ("APB2", 18),	"TIM2": ("APB1", 0),
-	"TIM3": ("APB1", 1),	"TIM4": ("APB1", 2),
-	"TIM5": ("APB1", 3),	"TIM6": ("APB1", 4),
-	"TIM7": ("APB1", 5),	"TIM12": ("APB1", 6),
-	"TIM13": ("APB1", 7),	"TIM14": ("APB1", 8),
 }
 uarts = {
-	"UART1": ("APB2", 4),    "UART2": ("APB1", 17),
-	"UART3": ("APB1", 18),   "UART6": ("APB2", 5)
+	"UART1": ("APB2", 14),
+	"UART3": ("APB1", 18),
 }
 i2cs = {
-	"I2C1": ("APB1", 21),    "I2C2": ("APB1", 22)
 }
 usbs = {
-	"USB1": ("AHB1", 25)
 }
 spis = {
-	"SPI1": ("APB2", 12),	"SPI2": ("APB1", 14),
-	"SPI3": ("APB1", 15),	"SPI4": ("APB2", 13),
-	"SPI5": ("APB2", 20)
 }
 
 

@@ -82,3 +82,30 @@ void disable_dev(void* dev) {
 	uint32_t flg = (0b1UL << dnum);
 	(*reg) |= flg;
 }
+
+
+
+void* id_to_dev(uint32_t id) {
+	dev_pin_t* dev = (dev_pin_t*)&id;
+	uint32_t offset = 0b1UL << dev->periph;
+	switch (dev->clk) {
+		case DEV_CLOCK_AHB1: return (void*)(AHB1PERIPH_BASE + offset);
+		case DEV_CLOCK_AHB2: return (void*)(AHB2PERIPH_BASE + offset);
+		case DEV_CLOCK_APB1: return (void*)(APB1PERIPH_BASE + offset);
+		case DEV_CLOCK_APB2: return (void*)(APB2PERIPH_BASE + offset);
+		case DEV_CLOCK_APB3: return (void*)(APB3PERIPH_BASE + offset);
+	}
+}
+
+
+
+
+extern uint32_t AHB_clock_frequency[2];
+extern uint32_t APB_clock_frequency[3];
+uint32_t dev_ker_clk_freq(void* dev) {
+	dev_clock_id_t clk = dev_clk(dev);
+	if (clk > DEV_CLOCK_AHB2) {
+		return APB_clock_frequency[clk - DEV_CLOCK_APB1];
+	}
+	return AHB_clock_frequency[clk];
+}

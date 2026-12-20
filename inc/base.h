@@ -28,7 +28,7 @@ typedef unsigned long long	uint64_t;
 typedef enum {
 	DEV_CLOCK_AHB1 = 0,
 	DEV_CLOCK_AHB2 = 1,
-	DEV_CLOCK_AHB3 = 2,
+	//DEV_CLOCK_AHB3 = 2,
 	DEV_CLOCK_APB1 = 4,
 	DEV_CLOCK_APB2 = 5,
 	DEV_CLOCK_APB3 = 6
@@ -71,8 +71,10 @@ extern uint32_t in_available(io_buffer_t* buffer);
 extern uint32_t out_available(io_buffer_t* buffer);
 
 /*!< dev */
+void* id_to_dev(uint32_t id);	// dev_pin_t id
 void enable_dev(void* dev);
 void disable_dev(void* dev);
+uint32_t dev_ker_clk_freq(void* dev);
 
 
 

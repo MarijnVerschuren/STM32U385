@@ -20,6 +20,9 @@
 #define TIM4					((TIM_t*)TIM4_BASE)
 #define TIM6					((TIM_t*)TIM6_BASE)
 #define TIM7					((TIM_t*)TIM7_BASE)
+#define USART3					((USART_t*)USART3_BASE)
+#define UART4					((USART_t*)UART4_BASE)
+#define UART5					((USART_t*)UART5_BASE)
 
 
 /*!< APB2 peripherals */
@@ -29,6 +32,12 @@
 #define TIM15					((TIM_t*)TIM15_BASE)
 #define TIM16					((TIM_t*)TIM16_BASE)
 #define TIM17					((TIM_t*)TIM17_BASE)
+#define USART1					((USART_t*)USART1_BASE)
+
+
+/*!< APB3 peripherals */
+#define LPUART1					((USART_t*)LPUART1_BASE)
+
 
 
 /*!< AHB1 peripherals */
@@ -329,15 +338,21 @@ typedef struct {
 // } RTC_t;
 
 /*!< USART */
-// typedef struct {
-// 	_IO uint32_t	SR;				/* status                            0x00 */
-// 	_IO uint32_t	DR;				/* data                              0x04 */
-// 	_IO uint32_t	BRR;			/* baud rate                         0x08 */
-// 	_IO uint32_t	CR1;			/* Control 1                         0x0C */
-// 	_IO uint32_t	CR2;			/* Control 2                         0x10 */
-// 	_IO uint32_t	CR3;			/* Control 3                         0x14 */
-// 	_IO uint32_t	GTPR;			/* Guard time and prescaler          0x18 */
-// } USART_t;
+typedef struct {
+    _IO uint32_t   CR1;         /* control 1                        0x000 */
+    _IO uint32_t   CR2;         /* control 2                        0x004 */
+    _IO uint32_t   CR3;         /* control 3                        0x008 */
+    _IO uint32_t   BRR;         /* baud rate                        0x00C */
+    _IO uint32_t   GTPR;        /* guard time and prescaler         0x010 */
+    _IO uint32_t   RTOR;        /* receiver timeout                 0x014 */
+    _IO uint32_t   RQR;         /* request                          0x018 */
+    _IO uint32_t   ISR;         /* interrupt and status             0x01C */
+    _IO uint32_t   ICR;         /* interrupt flag clear             0x020 */
+    _IO uint32_t   RDR;         /* receive data                     0x024 */
+    _IO uint32_t   TDR;         /* transmit data                    0x028 */
+    _IO uint32_t   PRESC;       /* prescaler                        0x02C */
+    _IO uint32_t   AUTOCR;      /* autonomous mode control          0x030 */
+} USART_t;
 
 /*!< SPI */
 // typedef struct {

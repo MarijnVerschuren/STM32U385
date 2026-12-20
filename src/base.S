@@ -64,4 +64,3 @@ out_available:
 	bx lr
 .size out_available, .-out_available
 
-

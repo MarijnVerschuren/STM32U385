@@ -59,34 +59,56 @@ add_executable(${PROJECT_NAME}
 
         ${CMAKE_SOURCE_DIR}/src/sys.c
         ${CMAKE_SOURCE_DIR}/src/EXTI.c
-        src/TIM.c
-        src/base.c
+        ${CMAKE_SOURCE_DIR}/src/TIM.c
+        ${CMAKE_SOURCE_DIR}/src/base.c
+        ${CMAKE_SOURCE_DIR}/src/usart.c
 )
 
-# list of modules to build the application
+# ---------------------------------------------------------------------------
+# Zig application
+# ---------------------------------------------------------------------------
 set(ZIG_SOURCE
-    ${CMAKE_SOURCE_DIR}/app/main.zig
+    ${CMAKE_SOURCE_DIR}/app/src/main.zig
 )
 
 set(ZIG_OBJECT
     ${CMAKE_CURRENT_BINARY_DIR}/app_main.o
 )
 
+# mcu library link for zig application
+set(MCU_H   ${CMAKE_SOURCE_DIR}/app/build_tools/mcu.h)
+set(MCU_ZIG ${CMAKE_CURRENT_BINARY_DIR}/mcu.zig)
+
+file(GLOB MCU_HEADERS ${CMAKE_SOURCE_DIR}/inc/*.h)
+
+add_custom_command(
+    OUTPUT ${MCU_ZIG}
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}
+    COMMAND zig translate-c
+            ${MCU_H}
+            -target thumb-freestanding-eabi
+            -mcpu cortex_m33
+            -I${CMAKE_SOURCE_DIR}/inc
+            -I${CMAKE_SOURCE_DIR}/lib
+            > ${MCU_ZIG}
+    DEPENDS ${MCU_H} ${MCU_HEADERS}
+    COMMENT "Translating C headers to Zig"
+)
+
+#${ZIG_SOURCE}
 add_custom_command(
     OUTPUT ${ZIG_OBJECT}
-    COMMAND ${CMAKE_COMMAND} -E make_directory
-            ${CMAKE_CURRENT_BINARY_DIR}
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}
     COMMAND zig build-obj
-            ${ZIG_SOURCE}
             -target thumb-freestanding-eabi
             -mcpu cortex_m33
             -O Debug
             -fno-unwind-tables
             -femit-bin=${ZIG_OBJECT}
-            -I${CMAKE_SOURCE_DIR}/inc
-            -I${CMAKE_SOURCE_DIR}/test
-            -I${CMAKE_SOURCE_DIR}/lib
-    DEPENDS ${ZIG_SOURCE}
+            --dep mcu
+            -Mroot=${ZIG_SOURCE}
+            -Mmcu=${MCU_ZIG}
+    DEPENDS ${ZIG_SOURCE} ${MCU_ZIG}
     COMMENT "Compiling Zig: ${ZIG_SOURCE}"
     VERBATIM
 )
