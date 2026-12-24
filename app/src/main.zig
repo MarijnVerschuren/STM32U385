@@ -70,6 +70,7 @@ const key_map: [4][3]u8 = .{
 	[3]u8{'z', 'x', 'c'}
 };
 
+
 fn process_bitmask(column: u4, activation_mask: u16) void {
 	var amsk: u16 = activation_mask;
 	var i: u4 = 0;
@@ -80,7 +81,8 @@ fn process_bitmask(column: u4, activation_mask: u16) void {
 		if (!active) { continue; }
 
 		const key: u8 = key_map[i][column];
-		_ = key;
+		//_ = key;
+  		_ = mcu.USART_write(mcu.USART3, &key, 1, 10);
 		// TODO
 	}
 }
@@ -119,7 +121,7 @@ export fn main() noreturn {
 	mcu.NVIC_set_IRQ_priority(mcu.EXTI0_IRQn, 0);
 	mcu.NVIC_enable_IRQ(mcu.EXTI0_IRQn);
 	// config grid GPIO
- 	var i: u4 = 0;	while (i < 4) : (i += 1) { mcu.config_GPIO(mcu.GPIOE, i + 1, mcu.GPIO_input | mcu.GPIO_no_pull); }
+ 	var i: u4 = 0;	while (i < 4) : (i += 1) { mcu.config_GPIO(mcu.GPIOE, i + 1, mcu.GPIO_input | mcu.GPIO_pull_down); }
  	i = 0; 			while (i < 3) : (i += 1) { mcu.config_GPIO(mcu.GPIOD, i + 5, mcu.GPIO_output | mcu.GPIO_no_pull); }
 	// config TIM1
 	mcu.config_TIM(mcu.TIM1, 0, 96*100);	// 1/100 MHz, 10KHz
@@ -136,6 +138,6 @@ export fn main() noreturn {
     while(true) {
 		mcu.delay_ms(20);
 		mcu.GPIO_toggle(mcu.GPIOA, 15);
-		_ = mcu.USART_print(mcu.USART3, "hello world!", 100);
+		//_ = mcu.USART_print(mcu.USART3, "hello world!\n", 100);
 	}
 }

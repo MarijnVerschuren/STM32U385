@@ -87,7 +87,7 @@ void disable_dev(void* dev) {
 
 void* id_to_dev(uint32_t id) {
 	dev_pin_t* dev = (dev_pin_t*)&id;
-	uint32_t offset = 0b1UL << dev->periph;
+	uint32_t offset = dev->periph << 10U;
 	switch (dev->clk) {
 		case DEV_CLOCK_AHB1: return (void*)(AHB1PERIPH_BASE + offset);
 		case DEV_CLOCK_AHB2: return (void*)(AHB2PERIPH_BASE + offset);
